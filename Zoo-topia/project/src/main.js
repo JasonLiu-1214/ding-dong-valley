@@ -83,7 +83,6 @@ import {
   seatCamera,
   photoAngles,
 } from "./transit.js";
-import "./style.css";
 import {setupTabletFullscreen} from "./tablet-fullscreen.js";
 
 const $ = (s) => document.querySelector(s),

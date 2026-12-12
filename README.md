@@ -8,6 +8,10 @@ Ding-Dong Valley began with my daughter’s hand-drawn sketches. She wanted a wo
 
 ![风铃谷的黄昏，城堡、小径和游乐设施](docs/images/valley.webp)
 
+在线版会先并行加载首屏资源，再在后台缓存其他场景和声音。访客可以在下载时游玩，浏览器保留缓存后也可以离线打开已下载的内容。
+
+The web version loads the first scene’s assets in parallel and downloads the other scenes and sounds in the background. You can play while they download and revisit cached content offline.
+
 ## 一起共建风铃谷
 
 如果你家里也有个爱画画、爱想象的孩子，或是你也想为孩子们做点好玩的事，欢迎一起来建风铃谷。可以做一座小屋，把一棵树或一辆小车做得更细，也可以设计一个孩子会想玩第二遍的小游戏。

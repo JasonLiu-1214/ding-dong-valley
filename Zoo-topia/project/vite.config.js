@@ -1,11 +1,12 @@
 import { defineConfig } from "vite";
+import { parkCache } from "./tools/park-cache.mjs";
 
 export default defineConfig(({ mode }) => {
   const repository = process.env.GITHUB_REPOSITORY?.split("/")[1] || "ding-dong-valley";
   const base = mode === "pages" ? "/" + repository + "/" : "/";
   return {
     base,
-    plugins: [{
+    plugins: [parkCache(),{
       name: "park-public-assets",
       apply: "build",
       transform(code, id) {

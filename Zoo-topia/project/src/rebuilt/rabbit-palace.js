@@ -5,10 +5,24 @@ import {mineralGrain,stoneUV} from "./palace-finishes.js";
 import { mergeStaticGeometry, staticPart } from "./merge-static-geometry.js";
 import { shingleFinish } from "./castle-joinery.js";
 const folder = import.meta.env.BASE_URL + "rebuilt/castle-study/";
-const carvings = await fetch(folder + "ornaments.json").then((r) => {
-  if (!r.ok) throw Error("城堡饰件加载失败");
-  return r.json();
-});
+async function loadCarvings() {
+  if (import.meta.env.PROD && typeof DecompressionStream === "function") {
+    try {
+      const response = await fetch(folder+"ornaments.json.gz");
+      if (!response.ok) throw Error("压缩饰件不可用");
+      const bytes = await response.arrayBuffer();
+      const header = new Uint8Array(bytes,0,2);
+      const body = new Blob([bytes]).stream();
+      const decoded = header[0] === 0x1f && header[1] === 0x8b
+        ? body.pipeThrough(new DecompressionStream("gzip")) : body;
+      return await new Response(decoded).json();
+    } catch { /* The plain JSON remains available for older browsers and static hosts. */ }
+  }
+  const response = await fetch(folder+"ornaments.json");
+  if (!response.ok) throw Error("城堡饰件加载失败");
+  return response.json();
+}
+const carvings = await loadCarvings();
 const S = 34.91,
   TAU = Math.PI * 2;
 function shape(points) {
