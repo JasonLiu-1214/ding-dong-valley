@@ -100,21 +100,6 @@
         <div id="sheetbody"></div>
       </div>
     </dialog>
-    <dialog id="play-break" aria-labelledby="play-break-title" aria-describedby="play-break-message">
-      <div class="break-card">
-        <span class="break-bus" aria-hidden="true">🚌</span>
-        <p class="break-eyebrow">已经玩了 15 分钟</p>
-        <h2 id="play-break-title">该休息一下啦</h2>
-        <p id="play-break-message">请休息一下，去阳台数一数楼下的公交车。</p>
-        <button type="button" data-break-hear>再听一次</button>
-        <form>
-          <label for="play-break-password">请家长输入密码，继续游玩</label>
-          <input id="play-break-password" name="password" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required aria-describedby="play-break-error" />
-          <p id="play-break-error" data-break-error role="alert"></p>
-          <button type="submit">开启下一轮 15 分钟</button>
-        </form>
-      </div>
-    </dialog>
     <script type="module" src="/src/boot.js"></script>
   </body>
 </html>

@@ -13,7 +13,6 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--client-dir', type=Path, help='Optional external Doubao synthesize.py client')
 parser.add_argument('--env-file', type=Path, default=ROOT / '.env')
 parser.add_argument('--starslide', action='store_true', help='Only generate the slide guides')
-parser.add_argument('--break', dest='play_break', action='store_true', help='Only generate the rest reminder')
 parser.add_argument('--dry-run', action='store_true', help='List missing prompts without calling the API')
 args = parser.parse_args()
 if args.client_dir:
@@ -27,9 +26,7 @@ if not args.dry_run and not config.get('DOUBAO_API_KEY'):
     sys.exit('Missing DOUBAO_API_KEY')
 style = json.dumps({'context_texts':['你正在和身边的小朋友一起玩游戏。像队友一样，自然开口，轻快清楚，短停顿，轻轻强调要点的东西。']}, ensure_ascii=False)
 settings = {'speaker':'zh_female_vv_uranus_bigtts', 'audio_params':{'format':'mp3','sample_rate':24000,'bit_rate':64000,'speech_rate':0}, 'additions':style}
-if args.starslide and args.play_break:
-    parser.error('Choose either --starslide or --break')
-lines = json.loads(subprocess.check_output(['node', 'tools/guide-script.mjs'] + (['--starslide'] if args.starslide else ['--break'] if args.play_break else []), cwd=ROOT))
+lines = json.loads(subprocess.check_output(['node', 'tools/guide-script.mjs'] + (['--starslide'] if args.starslide else []), cwd=ROOT))
 out = ROOT / 'public/audio/guide'
 receipts = ROOT / 'output/guide-generation'
 manifest_path = ROOT / 'src/guide-recordings.json'

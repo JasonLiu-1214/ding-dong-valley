@@ -63,7 +63,6 @@ import { newSky } from "./rebuilt/sky.js";
 import {makeFirstVisit} from "./first-visit.js";
 import {entryLine, explore, overhead, motorStop, panelLines, panelHelp, starSlideLines} from "./guide-lines.js";
 import {makeParkNarrator, recordedHint} from "./park-narrator.js";
-import {makePlayBreak} from "./play-break.js";
 import {makeWalkingGuide} from "./rebuilt/walking-guide.js";
 import {makePaperStudio} from "./paper-melody.js";
 import {makeRenderQuality} from "./render-quality.js";
@@ -595,7 +594,7 @@ narrator.bind(panelVoice, "听操作", () => currentPanelWords, () => currentPan
 
 function updateSceneGuide() {
   guideQueued = false;
-  if ($("#panel").open || $("#play-break").open) return;
+  if ($("#panel").open) return;
   firstVisit.scene(mode === "aerial");
   if (slideRun) {
     playPointer.scene("starslide", {});
@@ -804,7 +803,7 @@ const pathDirection = V();
 
 function say(msg) {
   $("#message").textContent = msg;
-  if (recordedHint(msg) && !$("#panel").open && !$("#play-break").open && !narrator.readingManually)
+  if (recordedHint(msg) && !$("#panel").open && !narrator.readingManually)
     narrator.announce(msg, whereVoice);
   $("#message").classList.add("show");
   clearTimeout(messageTimeout);
@@ -833,7 +832,7 @@ function hud(msg) {
       lastHintClip = clip;
       clearTimeout(hintSpeechTimer);
       if (clip && narrator.automatic) hintSpeechTimer = setTimeout(() => {
-        if (!$("#panel").open && !$("#play-break").open && !document.hidden && !narrator.readingManually)
+        if (!$("#panel").open && !document.hidden && !narrator.readingManually)
           narrator.announce(clip, $("#speak-hint"));
       }, 550);
     }
@@ -3945,7 +3944,7 @@ canvas.addEventListener("webglcontextlost",event=>{
   reloadTimer=setTimeout(()=>{reloadPark.hidden=false;},12000);
 });
 canvas.addEventListener("webglcontextrestored",()=>{
-  graphicsPaused=false;clearTimeout(reloadTimer);musicEngine.pauseGraphics(playBreak.check());
+  graphicsPaused=false;clearTimeout(reloadTimer);musicEngine.pauseGraphics(false);
   lastSunShadow=-Infinity;lastRenderTime=-Infinity;clockLast=performance.now();
   if(renderPause.open)renderPause.close();
 });
@@ -3976,7 +3975,6 @@ function updateVehicleSound(paused) {
   vehicle();
 }
 function frame(now) {
-  if(playBreak.check()){clockLast=now;requestAnimationFrame(frame);return;}
   if(graphicsPaused||document.hidden){clockLast=now;requestAnimationFrame(frame);return;}
   const frameStart=performance.now(),frameInterval=now-clockLast;
   const dt = Math.min(0.1, Math.max(0.001, frameInterval / 1000));
@@ -4216,7 +4214,6 @@ function frame(now) {
     receive?.(canvas,zone==="out" && !stations.scene ? place+" · "+timeLabels[sky.key][0] : place);
   }
   if (!$("#load").hidden) $("#load").hidden = true;
-  playBreak.start();
   if(measureFrame)renderQuality.observe(frameInterval,performance.now()-frameStart,now);
   requestAnimationFrame(frame);
 }
@@ -4230,7 +4227,6 @@ window.addEventListener("resize", () => {
 // A read-only description for keyboard accessibility checks and recorded play sessions.
 window.render_game_to_text = () =>
   JSON.stringify({
-    playBreak:playBreak.read(),
     zone,
     mode,
     starSlide:slideRun ? {stage:slideRun.stage,climbed:+slideRun.climb.toFixed(3),
@@ -4310,18 +4306,5 @@ window.render_game_to_text = () =>
         }
       : null,
   });
-const playBreak = makePlayBreak({
-  onLock() {
-    keys.clear();held.clear();resetCameraPointers();
-    clearTimeout(hintSpeechTimer);
-    narrator.stop();paperStudio.stop();paperStudio.stopRoom();
-    musicEngine.pauseGraphics(true);
-  },
-  onUnlock() {
-    keys.clear();held.clear();resetCameraPointers();
-    clockLast=performance.now();
-    musicEngine.pauseGraphics(graphicsPaused);
-  },
-});
 aerial();
 requestAnimationFrame(frame);

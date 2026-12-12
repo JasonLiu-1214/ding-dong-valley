@@ -101,8 +101,7 @@
     "check:island-mail": "node tools/check-island-mail.mjs",
     "check:airmail-chart": "node tools/check-airmail-chart.mjs",
     "check:castle-route": "node tools/check-castle-route.mjs",
-    "check:star-slide": "node tools/check-star-slide.mjs",
-    "check:play-break": "node tools/check-play-break.mjs"
+    "check:star-slide": "node tools/check-star-slide.mjs"
   },
   "type": "module",
   "dependencies": {

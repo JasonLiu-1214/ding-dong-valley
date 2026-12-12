@@ -1,7 +1,6 @@
 import {gameHint} from "./stamp-guide.js";
 
 export const firstStep = "点一下上面的小手柄，打开游园游戏。";
-export const restReminder = "请休息一下，去阳台数一数楼下的公交车。";
 export const starSlideLines = {
   approach: "我们去爬星星塔啦，跟着小兔走到楼梯口。",
   climb: "点爬上去，就能自动爬楼梯。也可以按住前进，自己一步一步爬。",

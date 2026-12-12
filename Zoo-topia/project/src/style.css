@@ -6,36 +6,6 @@
   --green: #204e3d;
   --gold: #c89b50;
 }
-#play-break {
-  width: min(440px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  padding: 0;
-  border: 1px solid #dfd6bc;
-  border-radius: 28px;
-  background: #fffaed;
-  color: #223d32;
-  box-shadow: 0 24px 90px #142f3c66;
-  overflow: auto;
-}
-#play-break::backdrop { background: #183a35d9; backdrop-filter: blur(9px); }
-.break-card { padding: 28px; text-align: center; }
-.break-bus { display: block; font-size: 64px; line-height: 1.3; }
-.break-eyebrow { margin: 14px 0 6px; font-size: 13px; color: #627264; }
-#play-break h2 { margin: 0 0 12px; font-size: 28px; }
-#play-break-message { margin: 0 0 16px; font-size: 18px; line-height: 1.8; }
-#play-break button { min-height: 44px; padding: 10px 18px; }
-#play-break [data-break-hear] { background: #e8eedb; color: #204e3d; }
-#play-break form { margin-top: 24px; padding-top: 22px; border-top: 1px solid #dfd6bc; }
-#play-break label { display: block; margin-bottom: 12px; font-size: 14px; }
-#play-break input {
-  display: block; width: 100%; min-height: 48px; padding: 10px;
-  font: inherit; font-size: 22px; text-align: center; letter-spacing: .3em;
-  color: #223d32; background: white; border: 1px solid #9ba98b; border-radius: 12px;
-}
-#play-break input:focus-visible { outline: 3px solid #eab744; outline-offset: 2px; }
-#play-break [hidden] { display: none; }
-#play-break-error { min-height: 22px; margin: 8px 0; color: #a33e37; font-size: 13px; }
-#play-break button[type="submit"] { width: 100%; background: #204e3d; color: #fffaed; }
 * {
   box-sizing: border-box;
 }

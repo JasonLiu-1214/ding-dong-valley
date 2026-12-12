@@ -66,5 +66,5 @@ for (const file of files.filter(path => path.endsWith(".js"))) {
 }
 const selected = process.argv.includes("--starslide") ? new Set([
   ...Object.values(lines.starSlideLines), gameHint("starslide"), "星糖盘旋滑梯。"+gameHint("starslide"),
-]) : process.argv.includes("--break") ? new Set([lines.restReminder]) : null;
+]) : null;
 console.log(JSON.stringify(Object.fromEntries([...phrases].filter(([text])=>!selected || selected.has(text))),null,2));
