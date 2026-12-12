@@ -1,0 +1,21 @@
+# Local credentials and machine dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+/.playwright-cli/
+/output/
+/deployment/
+/部署说明.txt
+/Start-Zootopia.ps1
+/启动兔芽乐园.cmd
+/Zoo-topia/game/
+/Zoo-topia/Start-Windows.exe
+/Zoo-topia/Start-Linux.sh
+/Zoo-topia/Start-Mac.command
+/Zoo-topia/先读我.txt
+/Zoo-topia/launcher/park-*
+/Zoo-topia/project/archive/
+**/.playwright-cli/
+**/output/

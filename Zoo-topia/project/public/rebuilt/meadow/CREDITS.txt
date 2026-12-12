@@ -1,0 +1,14 @@
+The landscape, ridgelines, creek channels, bridge arches, walks, hillside overlook, tree forms, floral clusters and park fittings are modeled afresh for this park. Sunlight and time of day illuminate all terrain, plants and mountains.
+Surface color and leaf cutouts incorporate new adaptations of CC0 scans from Poly Haven.
+https://polyhaven.com/a/cobblestone_floor_07
+https://polyhaven.com/a/aerial_grass_rock
+https://polyhaven.com/a/japanese_zelkova_bark
+https://polyhaven.com/a/rock_face_03
+https://polyhaven.com/a/flower_ursinia
+Leaf mottling also samples a forest patch in the supplied park panorama.
+
+The tidal sand grain and OpenGL normal maps adapt Charlotte Baglioni’s Sand 02 (CC0). Grain is rebalanced for the game’s beach palette.
+https://polyhaven.com/a/sand_02
+
+The leaf litter and OpenGL normal map in the squirrel clearing adapt Forest Floor by eye-candy.xyz, released under CC0.
+https://polyhaven.com/a/forest_floor

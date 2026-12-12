@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#164a3c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/park.webmanifest" />
+    <link rel="apple-touch-icon" href="/touch-icon.png" />
+    <title>风铃谷 · Ding-Dong Valley</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+  </head>
+  <body>
+    <main id="park" aria-label="风铃谷 · Ding-Dong Valley 三维场景"></main>
+    <header>
+      <div class="brand">
+        <img class="brandmark" src="/favicon.svg" alt="">
+        <div><b>风铃谷</b> <small lang="en">Ding-Dong Valley</small></div>
+      </div>
+      <nav class="park-tools">
+        <button id="time" aria-label="选择天色" title="选择天色">
+          <i data-icon="sunset"></i><span>黄昏</span>
+        </button>
+        <button id="playmenu" aria-label="游园游戏" title="游园游戏">
+          <img class="play-picture" src="/rebuilt/play-guide/gamepad.webp" alt=""><span>游园游戏</span>
+        </button>
+        <button id="fullscreen" class="picture-control" type="button" hidden aria-label="全屏" title="全屏"><i data-icon="scan"></i></button>
+        <button id="sound" aria-label="打开声音" title="声音">
+          <i data-icon="volume-x"></i></button
+        ><button id="map" aria-label="乐园地图" title="乐园地图">
+          <i data-icon="map"></i><span>乐园地图</span><em id="route-count" hidden></em></button
+        ><button id="journal" aria-label="游园手册" title="游园手册">
+          <i data-icon="book-open"></i><span>游园手册</span
+          ><em id="count">0</em>
+        </button>
+      </nav>
+    </header>
+    <aside id="first-visit" aria-label="首次游玩引导" hidden>
+      <button type="button" data-tour-hear aria-label="听这一步"><i data-icon="volume-2"></i></button>
+      <small></small><b></b>
+      <button type="button" data-tour-close aria-label="关闭步骤引导"><i data-icon="x"></i></button>
+    </aside>
+    <div id="load"><i></i><span>正在打开乐园…</span></div>
+    <dialog id="render-pause" aria-labelledby="render-pause-label"><i aria-hidden="true"></i><p id="render-pause-label" role="status">正在恢复乐园画面…</p><button type="button" data-reload-park hidden>重新打开乐园</button></dialog>
+    <span id="meteor-radiant" hidden>辐射点</span>
+    <button id="window-art" hidden title="旅行雾窗" aria-label="在窗上画画"><i data-icon="droplet"></i></button>
+    <button id="park-shutter" aria-label="游园相机" title="游园相机（P）"><i data-icon="camera"></i></button>
+    <div id="location"><i data-icon="map-pin"></i><span>全园鸟瞰</span><button id="speak-where" aria-label="听操作" hidden><i data-icon="volume-2"></i></button></div>
+    <div id="message" role="status"></div>
+    <div id="pins"></div>
+    <div id="cloud-picks" role="group" aria-label="选择动物云" hidden>
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+    </div>
+    <div id="walk-guide" role="group" aria-label="风车引路" hidden><i data-icon="wind"></i><b class="guide-target"></b><button data-guide-follow aria-label="跟着走" title="跟着走"><i data-icon="footprints"></i></button><button data-end-guide aria-label="结束引路" title="结束引路"><i data-icon="x"></i></button></div>
+    <div id="star-reticle" aria-hidden="true" hidden></div>
+    <div id="status" hidden><i data-icon="sparkles"></i><span></span><button id="speak-hint" hidden><i data-icon="volume-2"></i></button></div>
+    <aside id="ridepanel" aria-label="设施控制" hidden>
+      <button id="power"><i data-icon="power"></i><span></span></button
+      ><button id="rideview"><i data-icon="eye"></i><span></span></button>
+    </aside>
+    <div id="balloon-levels" role="group" aria-label="选择观景高度" hidden><button type="button"></button><button type="button"></button><button type="button"></button><button id="balloon-glory" type="button" hidden aria-label="云上光环" title="云上光环"><span class="play-symbol" aria-hidden="true" data-symbol="🌈"></span></button></div>
+    <div id="gamekeys" aria-label="游戏选择" hidden></div>
+    <footer>
+      <div id="controls">
+        <i data-icon="mouse-pointer-2"></i><span>拖动环顾 · 滚轮拉近</span><span class="pad-hint">左摇杆操纵 · 十字键选项 · A 确认</span>
+      </div>
+      <div class="actions">
+        <button id="extra" hidden></button
+        ><button id="act" class="primary" hidden></button
+        ><button id="leave" hidden></button>
+      </div>
+      <div class="lenses"><button id="room-view" hidden>眼睛视角</button><button id="tv-closeup" hidden>看近一点</button><button id="ride-lens" hidden aria-label="调整载具镜头" title="调整载具镜头（V）"><i data-icon="eye"></i></button><button id="motor-tracks" aria-label="我的四季骑行线" title="我的四季骑行线" hidden><i data-icon="map"></i></button><button id="recenter-motor" hidden aria-label="视角回正" title="视角回正（Home）"><i data-icon="rotate-ccw"></i></button><button hidden id="scooter" class="picture-control" aria-label="骑滑板车" title="骑滑板车"><span class="play-symbol" aria-hidden="true" data-symbol="🛴"></span></button>
+        <button id="portrait" hidden aria-label="看看小兔" title="看看小兔">
+          <i data-icon="rabbit"></i>
+        </button>
+        <button id="lens" hidden aria-label="近看模型" title="近看模型">
+          <i data-icon="eye"></i><span>近看</span></button
+        ><button id="overview" title="俯瞰全园" aria-label="俯瞰全园">
+          <i data-icon="scan"></i>
+        </button>
+      </div>
+    </footer>
+    <div id="pad" hidden>
+      <button data-dir="up" aria-label="前进">↑</button
+      ><button data-dir="left" aria-label="向左">←</button
+      ><button data-dir="down" aria-label="后退">↓</button
+      ><button data-dir="right" aria-label="向右">→</button>
+    </div>
+    <dialog id="panel" aria-labelledby="sheet-title">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="sheet-title"></h2>
+          <button id="speak-panel" aria-label="听操作" hidden><i data-icon="volume-2"></i></button>
+          <button id="close" aria-label="关闭"><i data-icon="x"></i></button>
+        </div>
+        <div id="sheetbody"></div>
+      </div>
+    </dialog>
+    <dialog id="play-break" aria-labelledby="play-break-title" aria-describedby="play-break-message">
+      <div class="break-card">
+        <span class="break-bus" aria-hidden="true">🚌</span>
+        <p class="break-eyebrow">已经玩了 15 分钟</p>
+        <h2 id="play-break-title">该休息一下啦</h2>
+        <p id="play-break-message">请休息一下，去阳台数一数楼下的公交车。</p>
+        <button type="button" data-break-hear>再听一次</button>
+        <form>
+          <label for="play-break-password">请家长输入密码，继续游玩</label>
+          <input id="play-break-password" name="password" type="password" inputmode="numeric" autocomplete="off" maxlength="6" required aria-describedby="play-break-error" />
+          <p id="play-break-error" data-break-error role="alert"></p>
+          <button type="submit">开启下一轮 15 分钟</button>
+        </form>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
